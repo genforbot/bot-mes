@@ -1,0 +1,454 @@
+{
+  "61585754590890": {
+    "phapBao": [],
+    "danDuoc": []
+  },
+  "61585236895932": {
+    "phapBao": [
+      {
+        "name": "Luân Hồi Kính",
+        "gia": 20000000,
+        "satThuong": 1000,
+        "phongThu": 1000,
+        "hp": 20000,
+        "capDo": 9,
+        "loai": "Thánh Khí",
+        "moTa": "Gương luân hồi",
+        "id": 1772108117913,
+        "dangTrangBi": false
+      },
+      {
+        "name": "⚡ Lôi Thần Chùy",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Chùy sấm sét của Lôi Thần",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772108170937,
+        "dangTrangBi": false
+      },
+      {
+        "name": "Bát Quái Kính",
+        "gia": 3000000,
+        "satThuong": 0,
+        "phongThu": 1000,
+        "hp": 5000,
+        "capDo": 7,
+        "loai": "Thần Khí",
+        "moTa": "Gương bát quái",
+        "id": 1772108364221,
+        "dangTrangBi": false
+      },
+      {
+        "name": "🌪️ Phong Bạo Kính",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Gương có thể tạo ra bão cấp hủy diệt",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772108406937,
+        "dangTrangBi": false
+      },
+      {
+        "name": "☀️ Nhật Nguyệt Luân",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Vòng mặt trời mặt trăng, âm dương hợp nhất",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772108670931,
+        "dangTrangBi": false
+      },
+      {
+        "name": "Hỗn Độn Chung",
+        "gia": 2000000,
+        "satThuong": 1000,
+        "phongThu": 500,
+        "hp": 0,
+        "capDo": 7,
+        "loai": "Thần Khí",
+        "moTa": "Chuông hỗn độn",
+        "id": 1772108757759,
+        "dangTrangBi": false
+      },
+      {
+        "name": "❄️ Hàn Băng Kiếm",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Kiếm hàn băng có thể đóng băng không gian",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772108963341,
+        "dangTrangBi": false
+      },
+      {
+        "name": "❄️ Hàn Băng Kiếm",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Kiếm hàn băng có thể đóng băng không gian",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772110717667,
+        "dangTrangBi": false
+      },
+      {
+        "name": "⚡ Lôi Thần Chùy",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Chùy sấm sét của Lôi Thần",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772112600283,
+        "dangTrangBi": false
+      },
+      {
+        "name": "Phi Kiếm",
+        "gia": 5000,
+        "satThuong": 50,
+        "phongThu": 0,
+        "hp": 0,
+        "capDo": 1,
+        "loai": "Vũ Khí",
+        "moTa": "Thanh kiếm cơ bản",
+        "id": 1772112733654,
+        "dangTrangBi": false
+      }
+    ],
+    "danDuoc": [
+      {
+        "name": "Hóa Thần Đan",
+        "gia": 200000,
+        "tangTuVi": 50000,
+        "capDo": 5,
+        "moTa": "Hóa thần cảnh giới",
+        "soLuong": 1,
+        "id": 1772108225388
+      }
+    ]
+  },
+  "61575895497513": {
+    "phapBao": [
+      {
+        "name": "Vũ Trụ Đồ",
+        "gia": 50000000,
+        "satThuong": 5000,
+        "phongThu": 5000,
+        "hp": 50000,
+        "capDo": 10,
+        "loai": "Thánh Khí",
+        "moTa": "Bản đồ vũ trụ",
+        "id": 1772108716451,
+        "dangTrangBi": false
+      },
+      {
+        "name": "Thiên Đạo Thư",
+        "gia": 10000000,
+        "satThuong": 500,
+        "phongThu": 500,
+        "hp": 10000,
+        "capDo": 9,
+        "loai": "Thánh Khí",
+        "moTa": "Sách thiên đạo",
+        "id": 1772108729627,
+        "dangTrangBi": false
+      },
+      {
+        "name": "Bát Quái Kính",
+        "gia": 3000000,
+        "satThuong": 0,
+        "phongThu": 1000,
+        "hp": 5000,
+        "capDo": 7,
+        "loai": "Thần Khí",
+        "moTa": "Gương bát quái",
+        "id": 1772108745925,
+        "dangTrangBi": false
+      },
+      {
+        "name": "Đế Giáp",
+        "gia": 500000,
+        "satThuong": 0,
+        "phongThu": 400,
+        "hp": 0,
+        "capDo": 5,
+        "loai": "Phòng Ngự",
+        "moTa": "Giáp của đế vương",
+        "id": 1772108966710,
+        "dangTrangBi": false
+      },
+      {
+        "name": "Hỗn Độn Chung",
+        "gia": 2000000,
+        "satThuong": 1000,
+        "phongThu": 500,
+        "hp": 0,
+        "capDo": 7,
+        "loai": "Thần Khí",
+        "moTa": "Chuông hỗn độn",
+        "id": 1772110660351,
+        "dangTrangBi": false
+      },
+      {
+        "name": "Phi Kiếm",
+        "gia": 5000,
+        "satThuong": 50,
+        "phongThu": 0,
+        "hp": 0,
+        "capDo": 1,
+        "loai": "Vũ Khí",
+        "moTa": "Thanh kiếm cơ bản",
+        "id": 1772176254121,
+        "dangTrangBi": false
+      }
+    ],
+    "danDuoc": [
+      {
+        "name": "Nguyên Anh Đan",
+        "gia": 80000,
+        "tangTuVi": 15000,
+        "capDo": 4,
+        "moTa": "Ngưng tụ Nguyên Anh",
+        "soLuong": 1,
+        "id": 1772108184494
+      }
+    ]
+  },
+  "100081981174768": {
+    "phapBao": [
+      {
+        "name": "Thần Thú",
+        "gia": 100000,
+        "satThuong": 0,
+        "phongThu": 0,
+        "hp": 1000,
+        "capDo": 4,
+        "loai": "Trợ Thủ",
+        "moTa": "Thần thú hộ mệnh",
+        "id": 1772108531552,
+        "dangTrangBi": false
+      },
+      {
+        "name": "Phượng Hoàng",
+        "gia": 1000000,
+        "satThuong": 200,
+        "phongThu": 200,
+        "hp": 2000,
+        "capDo": 6,
+        "loai": "Thần Thú",
+        "moTa": "Phượng hoàng lửa",
+        "id": 1772108535588,
+        "dangTrangBi": false
+      },
+      {
+        "name": "Phượng Hoàng",
+        "gia": 1000000,
+        "satThuong": 200,
+        "phongThu": 200,
+        "hp": 2000,
+        "capDo": 6,
+        "loai": "Thần Thú",
+        "moTa": "Phượng hoàng lửa",
+        "id": 1772108871887,
+        "dangTrangBi": false
+      }
+    ],
+    "danDuoc": [
+      {
+        "name": "Cửu Chuyển Kim Đan",
+        "gia": 5000000,
+        "tangTuVi": 2000000,
+        "capDo": 7,
+        "moTa": "Kim đan cửu chuyển thần kỳ",
+        "soLuong": 1,
+        "id": 1772108897694
+      }
+    ]
+  },
+  "61559445002214": {
+    "phapBao": [
+      {
+        "name": "⚜️ Thiên Mệnh Phù",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Lá bùa chứa đựng thiên mệnh",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772108779718,
+        "dangTrangBi": false
+      },
+      {
+        "name": "⛰️ Thổ Thần Ấn",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Ấn của Thổ Thần, có thể dời non lấp biển",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772172382454,
+        "dangTrangBi": false
+      },
+      {
+        "name": "🔥 Hỏa Thần Lô",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Lò luyện đan của Hỏa Thần, có thể thiêu đốt vạn vật",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772175219799,
+        "dangTrangBi": false
+      },
+      {
+        "name": "Hỗn Độn Chung",
+        "gia": 2000000,
+        "satThuong": 1000,
+        "phongThu": 500,
+        "hp": 0,
+        "capDo": 7,
+        "loai": "Thần Khí",
+        "moTa": "Chuông hỗn độn",
+        "id": 1772175242061,
+        "dangTrangBi": false
+      },
+      {
+        "name": "💧 Thủy Thần Châu",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Ngọc châu điều khiển ngũ hành chi thủy",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772172203324,
+        "dangTrangBi": false
+      },
+      {
+        "name": "Khai Thiên Phủ",
+        "gia": 5000000,
+        "satThuong": 2000,
+        "phongThu": 0,
+        "hp": 0,
+        "capDo": 8,
+        "loai": "Thần Khí",
+        "moTa": "Rìu khai thiên",
+        "id": 1772175594344,
+        "dangTrangBi": false
+      }
+    ],
+    "danDuoc": []
+  },
+  "61588287399958": {
+    "phapBao": [
+      {
+        "name": "☀️ Nhật Nguyệt Luân",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Vòng mặt trời mặt trăng, âm dương hợp nhất",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772206263701,
+        "dangTrangBi": false
+      }
+    ],
+    "danDuoc": []
+  },
+  "100055708323017": {
+    "phapBao": [
+      {
+        "name": "❄️ Hàn Băng Kiếm",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Kiếm hàn băng có thể đóng băng không gian",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772174264726,
+        "dangTrangBi": false
+      },
+      {
+        "name": "❄️ Hàn Băng Kiếm",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Kiếm hàn băng có thể đóng băng không gian",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772174294089,
+        "dangTrangBi": false
+      },
+      {
+        "name": "🌌 Hỗn Độn Châu",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Châu hỗn độn từ thuở khai thiên lập địa",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772174334372,
+        "dangTrangBi": false
+      },
+      {
+        "name": "🔥 Hỏa Thần Lô",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Lò luyện đan của Hỏa Thần, có thể thiêu đốt vạn vật",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772174553423,
+        "dangTrangBi": false
+      },
+      {
+        "name": "🔥 Hỏa Thần Lô",
+        "satThuong": 99999,
+        "phongThu": 99999,
+        "hp": 999999,
+        "capDo": 15,
+        "loai": "Thượng Cổ Thần Khí",
+        "moTa": "Lò luyện đan của Hỏa Thần, có thể thiêu đốt vạn vật",
+        "giamTyLeThuaQuai": 2,
+        "satThuongPvP": 50000,
+        "id": 1772174235237,
+        "dangTrangBi": false
+      }
+    ],
+    "danDuoc": []
+  }
+}

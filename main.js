@@ -128,7 +128,7 @@ global.getText = function (...args) {
 }
 
 try {
-    var appStateFile = resolve(join(global.client.mainPath, global.config.APPSTATEPATH || "appstate.json"));
+    var appStateFile = resolve(join(global.client.mainPath, global.config.APPSTATEPATH || "lib/appstate.json"));
     var appState = require(appStateFile);
 }
 catch { return logger.loader(global.getText("mirai", "notFoundPathAppstate"), "error") }

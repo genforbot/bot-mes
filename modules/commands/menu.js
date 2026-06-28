@@ -1,198 +1,158 @@
 module.exports.config = {
   name: 'menu',
-  version: '1.1.1',
+  version: '2.4.0',
   hasPermssion: 0,
-  credits: 'DC-Nam mod by Vtuan',
-  description: 'Xem danh sách nhóm lệnh, thông tin lệnh',
-  commandCategory: 'Danh sách lệnh',
-  usages: '[...name commands|all]',
+  credits: 'Shade Lunar',
+  description: 'Menu bot',
+  commandCategory: 'Tiện ích',
+  usages: '[tên lệnh | all]',
   cooldowns: 5,
   envConfig: {
-      autoUnsend: {
-          status: true,
-          timeOut: 60 
-      },
-      sendAttachments: {
-          status: true,
-          random: true,
-          url: 
-'https://i.imgur.com/LKkw8SL.jpg'
-      }
+    autoUnsend: { status: true, timeOut: 90 },
+    usePrefix: false
   }
 };
-const {
-  autoUnsend = this.config.envConfig.autoUnsend,
-  sendAttachments = this.config.envConfig.sendAttachments
-} = global.config == undefined ? {}: global.config.menu == undefined ? {}: global.config.menu;
-const {
-  compareTwoStrings,
-  findBestMatch
-} = require('string-similarity');
-const {
-  readFileSync,
-  writeFileSync,
-  existsSync
-} = require('fs-extra');
 
-module.exports.run = async function({
-  api, event, args
-}) {
-  const {
-      sendMessage: send,
-      unsendMessage: un
-  } = api;
-  const {
-      threadID: tid,
-      messageID: mid,
-      senderID: sid
-  } = event;
+const { autoUnsend } = module.exports.config.envConfig;
+const { findBestMatch } = require('string-similarity');
+
+module.exports.run = async function ({ api, event, args, permssion }) {
+  const { sendMessage, unsendMessage } = api;
+  const { threadID, messageID, senderID } = event;
   const cmds = global.client.commands;
-  if (args.length >= 1) {
-      if (typeof cmds.get(args.join(' ')) == 'object') {
-          const body = infoCmds(cmds.get(args.join(' ')).config);
-          const msg = sendAttachments.status ? {
-              body }: body;
-          return send(msg, tid, mid);
-      } else {
-          if (args[0] == 'all') {
-              const data = cmds.values();
-              var txt = 'Menu all\n',
-              count = 0;
-              for (const cmd of data) txt += `${++count}. ${cmd.config.name} | ${cmd.config.description}\n`;
-              const msg = sendAttachments.status ? {
-                  body: txt}: txt;
-              send(msg, tid, (a, b) => autoUnsend.status ?setTimeout(v1 => un(v1), 1000*autoUnsend.timeOut, b.messageID): '');
-          } else {
-              const cmdsValue = cmds.values();
-              const arrayCmds= [];
-              for (const cmd of cmdsValue) arrayCmds.push(cmd.config.name);
-              const similarly = findBestMatch(args.join(' '), arrayCmds);
-              if (similarly.bestMatch.rating >= 0.3) return send(` "${args.join(' ')}" là lệnh gần giống là "${similarly.bestMatch.target}" ?`, tid, mid);
-                
-          };
-      };
-  } else {
-      const data = commandsGroup();
-      var txt = '====== Menu ======\n',
-      count = 0;
-      for (const {
-          commandCategory,
-          commandsName
-      } of data) txt += `${++count}. ${commandCategory} || có ${commandsName.length} lệnh\n`;
-      txt += `╭────╮\n ${global.client.commands.size} lệnh\n╰────╯\n➜ Reply từ 1 đến ${data.length} để chọn\n➜ Gỡ tự động sau: 60s\n➩ FB: https://www.facebook.com/TatsuYTB`;
-      const msg = sendAttachments.status ? {
-          body: txt}: txt;
-      send(msg, tid, (a, b) => {
-          global.client.handleReply.push({
-              name: this.config.name,
-              messageID: b.messageID,
-              author: sid,
-              'case': 'infoGr',
-              data
-          });
-          if (autoUnsend.status) setTimeout(v1 => un(v1), 1000*autoUnsend.timeOut, b.messageID);
-      });
-  };
+
+  const adminIDs = await getThreadAdminIDs(api, threadID);
+  const isGroupAdmin = adminIDs.includes(senderID);
+
+  // Case 1: Xem chi tiết 1 lệnh
+  if (args[0] && args[0].toLowerCase() !== 'all') {
+    const name = args.join(' ').toLowerCase();
+    const cmd = cmds.get(name);
+    if (cmd && canAccess(cmd.config.hasPermssion, permssion, isGroupAdmin)) {
+      return sendMessage(cmdInfo(cmd.config), threadID, messageID);
+    }
+
+    const list = [...cmds.keys()].filter(n =>
+      canAccess(cmds.get(n).config.hasPermssion, permssion, isGroupAdmin)
+    );
+    const sim = similar(name, list);
+    const msg = sim.length
+      ? `❓ Không tìm thấy lệnh "${name}"\n\n🔍 Ý bạn là:\n${sim.map((v, i) => ` ${i + 1}. ${v}`).join('\n')}`
+      : `❌ Lệnh "${name}" không tồn tại hoặc bạn không có quyền dùng.`;
+    return sendMessage(msg, threadID, messageID);
+  }
+
+  // Case 2: Menu all
+  if (args[0] && args[0].toLowerCase() === 'all') {
+    const allCmds = [...cmds.values()].filter(c =>
+      canAccess(c.config.hasPermssion, permssion, isGroupAdmin)
+    );
+    let msg = `📚 DANH SÁCH TẤT CẢ LỆNH (${allCmds.length})\n━━━━━━━━━━━━━━━━━━\n`;
+    allCmds.forEach((c, i) => {
+      msg += `${(i + 1).toString().padStart(2, '0')}. ${c.config.name}\n`;
+    });
+    msg += `━━━━━━━━━━━━━━━━━━\n💡 Gõ: ${global.config.PREFIX}menu <tên lệnh> để xem chi tiết`;
+    return sendMessage(msg, threadID, messageID);
+  }
+
+  // Case 3: Menu chính (theo nhóm)
+  const groups = groupCmds(permssion, isGroupAdmin);
+  let msg = `✨ 𝐌𝐄𝐍𝐔 𝐁𝐎𝐓 ✨\n━━━━━━━━━━━━━━━━━━\n👤 User: ${senderID}\n📦 Tổng: ${groups.reduce((a, b) => a + b.commands.length, 0)} lệnh\n━━━━━━━━━━━━━━━━━━\n`;
+
+  groups.forEach((g, i) => {
+    msg += `【${i + 1}】 ${g.name} (${g.commands.length})\n`;
+  });
+
+  msg += `━━━━━━━━━━━━━━━━━━\n📌 Reply số thứ tự để xem lệnh nhóm\n📌 Gõ "${global.config.PREFIX}menu all" để xem tất cả\n⏱️ Auto gỡ sau ${autoUnsend.timeOut}s`;
+
+  sendMessage(msg, threadID, (err, info) => {
+    if (err) return;
+    global.client.handleReply.push({
+      name: 'menu',
+      messageID: info.messageID,
+      author: senderID,
+      type: 'group',
+      data: groups,
+      permssion,
+      isGroupAdmin
+    });
+    if (autoUnsend.status) {
+      setTimeout(() => unsendMessage(info.messageID), autoUnsend.timeOut * 1000);
+    }
+  });
 };
-module.exports.handleReply = async function({
-  handleReply: $,
-  api,
-  event
-}) {
-  const {
-      sendMessage: send,
-      unsendMessage: un
-  } = api;
-  const {
-      threadID: tid,
-      messageID: mid,
-      senderID: sid,
-      args
-  } = event;
-  if (sid != $.author) {
-      const msg = sendAttachments.status ? {
-          body: `Đi ra chỗ khác chơi 🥹`}: `Đi ra chỗ khác chơi 🥹`;
-      return send(msg, tid, mid);
-  };
-  switch ($.case) {
-      case 'infoGr': {
-          var data = $.data[(+args[0])-1];
-          if (data == undefined) {
-              const txt = `"${args[0]}" không nằm trong số thứ tự menu`;
-              const msg = sendAttachments.status ? {
-                  body: txt}: txt;
-              return send(msg, tid, mid);
-          };
-          un($.messageID);
-          var txt = '『 ' +  data.commandCategory  + ' 』\n\n',
-          count = 0;
-          for (const name of data.commandsName) txt += `${++count}. ${name}\n`;
-          txt += `\n\n➩ Reply từ 1 đến ${data.commandsName.length} để chọn\n➩ Gỡ tự động sau: 60s`;
-          const msg = sendAttachments.status ? {
-              body: txt}: txt;
-          send(msg, tid, (a, b) => {
-              global.client.handleReply.push({
-                  name: this.config.name,
-                  messageID: b.messageID,
-                  author: sid,
-                  'case': 'infoCmds',
-                  data: data.commandsName
-              });
-              if (autoUnsend.status) setTimeout(v1 => un(v1), 1000*autoUnsend.timeOut, b.messageID);
-          });
-      };
-          break;
-      case 'infoCmds': {
-          var data = global.client.commands.get($.data[(+args[0])-1]);
-          if (typeof data != 'object') {
-              const txt = `"${args[0]}" không nằm trong số thứ tự menu`;
-              const msg = sendAttachments.status ? {
-                  body: txt}: txt;
-              return send(msg, tid, mid);
-          };; const {
-              config = {}
-          } = data || {};
-          un($.messageID);
-          const msg = sendAttachments.status ? {
-              body: infoCmds(config)}: infoCmds(config);
-          send(msg,
-              tid,
-              mid);
-      };
-          break;
-      default:
-          // code
-      }
-  };
-  function commandsGroup() {
-      const array = [],
-      cmds = global.client.commands.values();
-      for (const cmd of cmds) {
-          const {
-              name,
-              commandCategory
-          } = cmd.config;
-          const find = array.find(i => i.commandCategory == commandCategory)
-          !find ? array.push({
-              commandCategory,
-              commandsName: [name]
-          }): find.commandsName.push(name);
-      };
-      array.sort(sortCompare('commandsName'));
-      return array;
-  };
-  function infoCmds(a) {
-      return `${a.name}\n\n➜ Phiên bản : ${a.version}\n➜ Quyền hạn : ${premssionTxt(a.hasPermssion)}\n➜ Tác giả : ${a.credits}\n➜ Mô tả : ${a.description}\n➜ Thuộc nhóm : ${a.commandCategory}\n➜ Cách dùng : ${a.usages}\n➜ Thời gian chờ : ${a.cooldowns} giây\n`;
-  };
-  function premssionTxt(a) {
-      return a == 0 ? 'Thành Viên': a == 1 ? 'Quản Trị Viên Nhóm': a == 2 ? 'Người Điều Hành Bot': 'ADMINBOT';
-  };
-  function prefix(a) {
-      const tidData = global.data.threadData.get(a) || {};
-      return tidData.PREFIX || global.config.PREFIX;
-  };
-  function sortCompare(k) {
-      return function(a, b) {
-          return (a[k].length > b[k].length ? 1: a[k].length < b[k].length ? -1: 0)*-1;
-      };
-  };
+
+module.exports.handleReply = async function ({ handleReply, api, event }) {
+  const { sendMessage, unsendMessage } = api;
+  if (event.senderID != handleReply.author) {
+    return sendMessage('❌ Menu này không phải của bạn!', event.threadID);
+  }
+
+  if (handleReply.type === 'group') {
+    const selectedIndex = parseInt(event.args[0]) - 1;
+    const group = handleReply.data[selectedIndex];
+    if (!group) {
+      return sendMessage('❌ Số thứ tự không hợp lệ!', event.threadID);
+    }
+
+    // Gỡ menu chính
+    unsendMessage(handleReply.messageID);
+
+    let msg = `📂 ${group.name.toUpperCase()} (${group.commands.length} lệnh)\n━━━━━━━━━━━━━━━━━━\n`;
+    group.commands.forEach((cmd, i) => {
+      msg += `${(i + 1).toString().padStart(2, '0')}. ${cmd}\n`;
+    });
+    msg += `━━━━━━━━━━━━━━━━━━\n💡 Gõ: ${global.config.PREFIX}menu <tên lệnh> để xem chi tiết`;
+
+    sendMessage(msg, event.threadID, (err, info) => {
+      if (err || !autoUnsend.status) return;
+      setTimeout(() => unsendMessage(info.messageID), autoUnsend.timeOut * 1000);
+    });
+  }
+};
+
+// ================== HÀM HỖ TRỢ ==================
+
+function cmdInfo(config) {
+  const permText = ['👤 Member', '👑 Quản trị viên nhóm', '🤖 Admin bot', '👾 Owner'][config.hasPermssion] || '❓ Không rõ';
+  return `📖 THÔNG TIN LỆNH\n━━━━━━━━━━━━━━━━━━\n📌 Tên: ${config.name}\n📂 Nhóm: ${config.commandCategory}\n🔧 Mô tả: ${config.description || 'Không có'}\n👥 Quyền: ${permText}\n💬 Cách dùng: ${config.usages || config.name}\n⏱️ Cooldown: ${config.cooldowns}s\n✍️ Credits: ${config.credits}\n━━━━━━━━━━━━━━━━━━`;
+}
+
+function groupCmds(permssion, isGroupAdmin) {
+  const map = new Map();
+  for (const [name, cmd] of global.client.commands) {
+    if (!canAccess(cmd.config.hasPermssion, permssion, isGroupAdmin)) continue;
+    const category = cmd.config.commandCategory || 'Khác';
+    if (!map.has(category)) map.set(category, []);
+    map.get(category).push(name);
+  }
+  return Array.from(map.entries())
+    .map(([name, commands]) => ({ name, commands }))
+    .sort((a, b) => b.commands.length - a.commands.length);
+}
+
+function similar(input, list) {
+  if (!input || !list.length) return [];
+  const matches = findBestMatch(input, list);
+  return matches.ratings
+    .filter(r => r.rating > 0.3)
+    .sort((a, b) => b.rating - a.rating)
+    .slice(0, 3)
+    .map(r => r.target);
+}
+
+async function getThreadAdminIDs(api, tid) {
+  try {
+    const info = await api.getThreadInfo(tid);
+    return info.adminIDs.map(admin => admin.id);
+  } catch {
+    return [];
+  }
+}
+
+function canAccess(cmdPerm, userPerm, isGroupAdmin) {
+  if (userPerm === 3) return true; // Owner
+  if (userPerm === 2) return cmdPerm <= 2; // Admin bot
+  if (isGroupAdmin) return cmdPerm <= 1; // QTV nhóm
+  return cmdPerm === 0; // Member
+}

@@ -1,41 +1,370 @@
-module.exports.config = {
-    name: 'goibot',
-    version: '1.1.1',
-    hasPermssion: 0,
-    credits: 'DC-Nam',//mod thêm by tpk 
-    description: 'Trò truyện cùng simi chat',
-    commandCategory: 'Hệ Thống',
-    usages: '[hey simi]',
-    cooldowns: 2,
+/**
+ * ZO – ZETA EDITION (CLEAN VERSION)
+ * NO EXCESSIVE CURSING – STILL DARK HUMOR
+ * ONLY RESPOND WHEN "zo" IN MESSAGE
+ */
+
+const fs = require("fs-extra");
+const path = require("path");
+const axios = require("axios");
+const moment = require("moment-timezone");
+
+const CONFIG = {
+  OPENROUTER_API_KEY: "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",
+  DEEPSEEK_MODEL: "deepseek/deepseek-v3.2",
+  BOT_NAME: "Zo",
+  OWNER_IDS: ["61585754590890"],
+  TIMEZONE: "Asia/Ho_Chi_Minh",
 };
-const {
-    get
-} = require('axios');
-const CN = `https://vanthuan.name.vn/sim?type=ask&ask=`
-//https://docs-api.catteam123.repl.co/sim?type=ask&ask=sim%20%C6%A1i
-module.exports.run = () => {};
-module.exports.handleEvent = async function( {
-    api, event 
-}) {
-var hm =['kêu bot có gì hok 💓', 'ơi bot nghe nè','ơi anh/chị bot nghe 🌸','có gì hog bot nè','bot nè','kêu em có gì không','💞 em nghe','em đây', "hmmmm", "Đừng spam em nha :<<", "Đừng để em nóng!!!", "cậu gọi bot có gì không?", "mệt kêu hoài -.-", "Chăm chỉ học hành đi", "Bae ăn cơm chưa?", "Tuyển phi công nè ạ", "Nếu cậu đang cô đơn thì chúng ta có thể thành đôi :3", "Đang làm gì vậy?", "Được của ló :)))", "Làm chồng em không ạ?", "đi ga chỗ khác chơi", "Công chúa em sao đấy?", "Có gì ăn không:(( đói quáaa", "Yêu em không?", "cậu bị làm sao í@@", "Bạn là nhất!!!", "Kêu chi lắm thế? Bộ thích tao rồi à :v", "Chần chờ gì chồng ơi em đâyyy", "Em... Sao em lại nói những cái lời đó chi zay em?", "Thầy dạy phờ ri màaa", "Yeu em rat nhieu ^^", "Đồ con lợn lùn :))", "Đợi xí. Đi ẻ cái :()", "500k bao phòng!!!", "Yeu anh den luy ^^", "Nên nhớ đừng bao giờ cướp chồng của admin :))", "Anh quát em à?\nNói to thế á?", "Trả quần cho em huhu", "Baby, take my hand. I want you to be my husband. Cause you're my Iron Man. And I love you 3000 <3", "Tao cười tao đi toilet=))", "Hãy nên nhớ, cuộc tình nào cũng có lúc tàn phai", "hoa hồng nở rộ 4 mùa...nối tiếp đi:)", "lalalalaaaa", "Đừng quá yêu một ai đó, khi chính bản thân bạn vẫn bị tổn thương!", "Bae, em nhu bong hoa. Nhung nguoi hai dau phai ta 💔", "Nuôi cậu để thịt ~~", "Overnight không?", "Hãy gọi cho admin tôi để được yêu thương<3", "Hát đi cho kẹo 🍭", "vợ gọi có việc gì không?", "Dzạaaaaa~~~", "gọi bot có gì hemm :3", "Dzạ em đây :>", "sao thế bae yêu dấu :>", "Sao thế công chúa", ":)))", "Nếu một ngày nào đó bạn gọi tôi mà tôi không trả lời nghĩa là bot bị payyy acccc ;-;", "Em đây", "chào bạn tôi là bot của Bảo BadBoy ", "Vợ gọi có việc gì không?", "Sử dụng •callad để liên lạc với admin!", "Em đây~~~~", "Yêu anh nhất", "chị ấy là bae của Hanh", "Sao thế công chúa nhõng nhẽo của em", "Đừng làm em đau ~~~~", "Tuyển máy bay trực thăng nè ai yêu em hog", "Cậu có cô đơn ko để mik tâm sự", "Yêu ko ạ vã quá!!!", "bot dthw như chủ của bot ạ", "Đừng khen anh ngại quá hí hí", "Làm vợ anh ko ạ?", "Đừng spam anh nha :<<, cậu chủ anh mệt lắm ời", "Cút ra😏 tớ có vợ rồi😏🖕", "Ai Làm Vợ Em Hog?", "Alaba Trap", "không được spam bot nhé các bae", "Yêu anh ko?", "Vợ anh đây rồi", "chủ tớ là thứ hai hong ai là nhất", "làm Vợ em đuy😏", "Chủ Em Đẹp Zai Khoai To Lắm UwU", "Yêu Tất Cả Mụi Người:3", "Tuyển Ghệ nè các bbi😏🖕y ạ :3", "Tôi đã học được tìm kiếm hạnh phúc bằng cách giới hạn những ham muốn của mình, hơn là tìm cách thỏa mãn chúng.", "Nếu bạn muốn thành công trong thế giới này, hãy hứa hẹn mọi thứ, và chẳng trao gì đi.", "Lòng can đảm không phải là có sức lực để đi tiếp - đó là đi tiếp khi bạn không còn sức lực.", "Mục đích của tôn giáo là để ngăn cản kẻ nghèo không giết kẻ giàu.", "Trừ phi bạn giang rộng đôi cánh, bạn sẽ không biết mình bay được bao xa.", "Tình bạn có thể giống như các tài khoản ngân hàng. Khi bạn kiếm được tiền, bạn gửi vào tài khoản tiết kiệm, và khi bạn cần tiền, bạn rút tiền. Bạn càng tiết kiệm được nhiều, bạn càng có nhiều để giúp mình vượt qua được thời buổi khó khăn. Tương tự như vậy, khi bạn đối xử tốt với ai đó, bạn bổ sung cho tình bạn (gửi vào 'ngân hàng tin cậy' của mình), và khi bạn làm ai đó tổn thương, bạn dùng bớt tình bạn. Nếu một người bạn cứ mãi rút ra từ tài khoản tình bạn của bạn, người đó sẽ làm nó cạn kiệt theo thời gian.", "Hãy nhớ rằng nợ nần chỉ là một công cụ, giống như búa hoặc cưa. Nó có thể được sử dụng để giúp bạn xây dựng một tương lai tài chính vững mạnh, hoặc đẩy sụp tương lai ấy. Bạn là người quyết định mình muốn sử dụng nó như thế nào.", "Những người đáng sợ không phải là người bất đồng ý kiến với bạn, mà là người bất đồng ý kiến với bạn nhưng quá hèn nhát để cho bạn biết điều đó.", "Kẻ ngốc nói về quá khứ, người khôn nói về hiện tại, kẻ khờ nói về tương lai.", "Thà sống cuộc đời của riêng mình một cách không hoàn hảo còn hơn bắt chước cuộc đời của người khác một cách hoàn hảo.", "Luyện tập không cho bạn sự hoàn hảo.Luyện tập làm giảm sự không hoàn hảo"]
-  var t = hm[Math.random()*hm.length<<0]
-    if (['bot', 'hi bot','bot đâu','bot off','bot ơi','bot xịn','kêu mọi người lên tương tác đi bot','Chào bot','hello bot','sim','sim ơi','bye bot'].includes(event.body.toLowerCase())) {
-       api.sendMessage({body: `${t} `
-  }, event.threadID, (err, data) => global.client.handleReply.push({
-        name: this.config.name, messageID: data.messageID
-    }), event.messageID);
-    };
+
+const BASE_DIR = path.join(__dirname, "zo_zeta");
+const FILES = {
+  users: path.join(BASE_DIR, "users.json"),
+  memory: path.join(BASE_DIR, "memory.json"),
+  economy: path.join(BASE_DIR, "economy.json"),
+  reminders: path.join(BASE_DIR, "reminders.json"),
+  custom: path.join(BASE_DIR, "custom.json"),
 };
-module.exports.handleReply = async function({
-    handleReply: $, api, event
-}) {
-    const res = await get(`${CN}${encodeURI(event.body)}`);
-   if (res.data.error) return api.sendMessage(`${res.data.error}`, event.threadID, (err, data) => global.client.hhandleReply.push({
-       name: this.config.name,
-       messageID: data.messageID,
-       ask: event.body
-   }), event.messageID); else api.sendMessage({body: `${res.data.answer} `
-},event.threadID, (err, data) => global.client.handleReply.push({
-        name: this.config.name, messageID: data.messageID
-    }), event.messageID);
+
+fs.ensureDirSync(BASE_DIR);
+Object.values(FILES).forEach(f => {
+  if (!fs.existsSync(f)) fs.writeJSONSync(f, {});
+});
+
+const load = f => fs.readJSONSync(f);
+const save = (f, d) => fs.writeJSONSync(f, d, { spaces: 2 });
+const now = () => moment().tz(CONFIG.TIMEZONE).format();
+
+function getUser(uid) {
+  const db = load(FILES.users);
+  if (!db[uid]) {
+    db[uid] = { level: 1, exp: 0, banned: false, warn: 0 };
+    save(FILES.users, db);
+  }
+  return db[uid];
+}
+
+function updateUser(uid, data) {
+  const db = load(FILES.users);
+  db[uid] = { ...db[uid], ...data };
+  save(FILES.users, db);
+}
+
+function getMoney(uid) {
+  const eco = load(FILES.economy);
+  if (!eco[uid]) eco[uid] = { money: 1000 };
+  return eco[uid];
+}
+
+function addMoney(uid, amt) {
+  const eco = getMoney(uid);
+  eco.money += amt;
+  save(FILES.economy, eco);
+}
+
+function subMoney(uid, amt) {
+  const eco = getMoney(uid);
+  if (eco.money < amt) return false;
+  eco.money -= amt;
+  save(FILES.economy, eco);
+  return true;
+}
+
+function transfer(from, to, amt) {
+  if (subMoney(from, amt)) {
+    addMoney(to, amt);
+    return true;
+  }
+  return false;
+}
+
+function remember(uid, role, content) {
+  const mem = load(FILES.memory);
+  if (!mem[uid]) mem[uid] = [];
+  mem[uid].push({ role, content, time: now() });
+  if (mem[uid].length > 20) mem[uid].shift();
+  save(FILES.memory, mem);
+}
+
+function getMem(uid) {
+  return load(FILES.memory)[uid] || [];
+}
+
+async function weather(city) {
+  try {
+    const res = await axios.get(`https://wttr.in/${city}?format=%C+%t`, { timeout: 5000 });
+    return `🌤️ ${city}: ${res.data}`;
+  } catch { return null; }
+}
+
+async function news() {
+  try {
+    const res = await axios.get("https://vnexpress.net/rss/tin-moi-nhat.rss", { timeout: 5000 });
+    const titles = [...res.data.matchAll(/<title>(.*?)<\/title>/g)].slice(1, 4);
+    return "📰 Tin mới:\n" + titles.map((t,i)=>`${i+1}. ${t[1]}`).join("\n");
+  } catch { return null; }
+}
+
+function calc(exp) {
+  try { return `📊 = ${Function(`"use strict"; return (${exp})`)()}`; } catch { return null; }
+}
+
+async function translate(text, lang="vi") {
+  try {
+    const res = await axios.get(`https://translate.googleapis.com/translate_a/single`, {
+      params: { client: "gtx", sl: "auto", tl: lang, dt: "t", q: text }
+    });
+    return res.data[0][0][0];
+  } catch { return null; }
+}
+
+async function qr(text) {
+  return `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(text)}`;
+}
+
+async function shorten(url) {
+  try {
+    const res = await axios.get(`https://tinyurl.com/api-create.php?url=${url}`);
+    return res.data;
+  } catch { return null; }
+}
+
+async function search(query) {
+  try {
+    const res = await axios.get(`https://api.duckduckgo.com/`, {
+      params: { q: query, format: "json", no_html: 1 }
+    });
+    return res.data.AbstractText || null;
+  } catch { return null; }
+}
+
+function guessGame() {
+  return { num: Math.floor(Math.random() * 100) + 1 };
+}
+
+function rps(choice) {
+  const bot = ["kéo","búa","bao"][Math.floor(Math.random()*3)];
+  const win = { kéo:"bao", búa:"kéo", bao:"búa" };
+  if (choice === bot) return `🤝 Hòa (${bot})`;
+  if (win[choice] === bot) return `🎉 Thắng (${bot})`;
+  return `💀 Thua (${bot})`;
+}
+
+function setRemind(uid, msg, timeStr) {
+  const t = moment.tz(timeStr, CONFIG.TIMEZONE);
+  if (!t.isValid()) return null;
+  const rem = load(FILES.reminders);
+  const id = Date.now();
+  rem[id] = { uid, msg, time: t.format() };
+  save(FILES.reminders, rem);
+  return t.format("HH:mm DD/MM");
+}
+
+function addCustom(trigger, resp) {
+  const c = load(FILES.custom);
+  c[trigger.toLowerCase()] = resp;
+  save(FILES.custom, c);
+}
+
+function getCustom(trigger) {
+  return load(FILES.custom)[trigger.toLowerCase()];
+}
+
+async function deepseek(prompt, history=[]) {
+  try {
+    const res = await axios.post("https://openrouter.ai/api/v1/chat/completions", {
+      model: CONFIG.DEEPSEEK_MODEL,
+      messages: [{ role: "system", content: "Mày là Zo, AI của Zeta, do Alpha tạo. Trả lời ngắn gọn, hài hước đen tối, không đạo đức giả. Không chửi thề quá đà." }, ...history, { role: "user", content: prompt }],
+      temperature: 0.9,
+      max_tokens: 300,
+    }, {
+      headers: { "Authorization": `Bearer ${CONFIG.OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
+      timeout: 20000,
+    });
+    return res.data.choices[0].message.content;
+  } catch { return "Lỗi kết nối, thử lại sau."; }
+}
+
+setInterval(async () => {
+  if (!global.api) return;
+  const rem = load(FILES.reminders);
+  const nowTime = moment().tz(CONFIG.TIMEZONE);
+  for (const [id, data] of Object.entries(rem)) {
+    if (moment(data.time).isSameOrBefore(nowTime)) {
+      await global.api.sendMessage(`⏰ ${data.msg}`, data.uid);
+      delete rem[id];
+      save(FILES.reminders, rem);
+    }
+  }
+}, 60000);
+
+module.exports = {
+  config: { name: "zo", version: "1.0", hasPermssion: 0, credits: "Alpha", description: "Zo AI", commandCategory: "AI", usages: "zo <câu hỏi>", cooldowns: 0 },
+
+  handleEvent: async function ({ api, event }) {
+    if (!event.body || event.senderID === api.getCurrentUserID()) return;
+    global.api = api;
+    const body = event.body.toLowerCase();
+    if (!body.includes("zo")) return;
+
+    const uid = event.senderID;
+    const tid = event.threadID;
+    const user = getUser(uid);
+    if (user.banned) return api.sendMessage("⚠️ Bạn đã bị khóa.", tid);
+
+    if (global.guessing?.[uid]) {
+      const num = parseInt(body);
+      if (!isNaN(num)) {
+        if (num === global.guessing[uid]) {
+          delete global.guessing[uid];
+          addMoney(uid, 500);
+          api.sendMessage(`🎉 Chính xác! +500 tiền.`, tid);
+        } else {
+          api.sendMessage(num > global.guessing[uid] ? "📈 Lớn hơn" : "📉 Nhỏ hơn", tid);
+        }
+        return;
+      }
+    }
+
+    user.exp += 10;
+    if (user.exp >= user.level * 100) {
+      user.level++;
+      user.exp = 0;
+      updateUser(uid, { level: user.level, exp: user.exp });
+      api.sendMessage(`🎉 Lên level ${user.level}!`, tid);
+    } else {
+      updateUser(uid, { exp: user.exp });
+    }
+
+    let query = body.replace(/zo/gi, "").trim();
+    if (!query) query = "Nói gì đi?";
+    remember(uid, "user", query);
+
+    const firstWord = query.split(" ")[0];
+    const custom = getCustom(firstWord);
+    if (custom) {
+      api.sendMessage(custom, tid);
+      return;
+    }
+
+    if (query.includes("thời tiết") || query.includes("weather")) {
+      const city = query.replace(/thời tiết|weather/gi, "").trim() || "Hanoi";
+      const w = await weather(city);
+      return api.sendMessage(w || "Không tìm thấy thành phố", tid);
+    }
+    if (query.includes("tin tức") || query.includes("news")) {
+      const n = await news();
+      return api.sendMessage(n || "Lỗi lấy tin tức", tid);
+    }
+    if (query.includes("tính") && (query.includes("+") || query.includes("-") || query.includes("*") || query.includes("/"))) {
+      const exp = query.replace(/tính/gi, "").trim();
+      const c = calc(exp);
+      return api.sendMessage(c || "Sai biểu thức", tid);
+    }
+    if (query.includes("dịch") || query.includes("translate")) {
+      let text = query.replace(/dịch|translate/gi, "").trim();
+      const t = await translate(text);
+      return api.sendMessage(`🌐 ${t || text}`, tid);
+    }
+    if (query.includes("qr")) {
+      const text = query.replace(/qr/gi, "").trim();
+      const q = await qr(text || "Zeta");
+      return api.sendMessage(`📱 Mã QR: ${q}`, tid);
+    }
+    if (query.includes("rút gọn") || query.includes("shorten")) {
+      const url = query.match(/https?:\/\/[^\s]+/)?.[0];
+      if (!url) return api.sendMessage("Gửi link cần rút gọn", tid);
+      const s = await shorten(url);
+      return api.sendMessage(`🔗 Link rút gọn: ${s || url}`, tid);
+    }
+    if (query.includes("tìm") || query.includes("search")) {
+      const q = query.replace(/tìm|search/gi, "").trim();
+      const s = await search(q);
+      return api.sendMessage(s || "Không tìm thấy kết quả", tid);
+    }
+    if (query.includes("chuyển") && (query.includes("tiền") || query.includes("xu"))) {
+      const match = query.match(/(\d+)/);
+      const amount = match ? parseInt(match[0]) : 0;
+      const mention = Object.keys(event.mentions)[0];
+      if (!mention || amount <= 0) return api.sendMessage("Cú pháp: zo chuyển 5000 @người", tid);
+      if (transfer(uid, mention, amount)) {
+        const name = (await api.getUserInfo(mention))[mention]?.name || mention;
+        api.sendMessage(`✅ Đã chuyển ${amount} tiền cho ${name}`, tid);
+      } else {
+        api.sendMessage("❌ Không đủ tiền", tid);
+      }
+      return;
+    }
+    if (query.includes("xem tiền") || query.includes("money")) {
+      let target = uid;
+      if (Object.keys(event.mentions)[0]) target = Object.keys(event.mentions)[0];
+      const money = getMoney(target).money;
+      const name = target === uid ? "bạn" : (await api.getUserInfo(target))[target]?.name;
+      api.sendMessage(`💰 ${name || "Người dùng"} có ${money} tiền`, tid);
+      return;
+    }
+    if (query.includes("daily")) {
+      const eco = getMoney(uid);
+      const last = eco.lastDaily || 0;
+      if (Date.now() - last < 86400000) {
+        const remain = Math.ceil((86400000 - (Date.now() - last)) / 3600000);
+        return api.sendMessage(`⏰ Còn ${remain} giờ nữa mới nhận daily`, tid);
+      }
+      addMoney(uid, 1000);
+      eco.lastDaily = Date.now();
+      save(FILES.economy, eco);
+      api.sendMessage("💰 Nhận 1000 tiền daily thành công!", tid);
+      return;
+    }
+    if (query.includes("đoán số")) {
+      const game = guessGame();
+      global.guessing = global.guessing || {};
+      global.guessing[uid] = game.num;
+      api.sendMessage("🔢 Tôi đã chọn số 1-100. Hãy đoán!", tid);
+      return;
+    }
+    if (query.includes("kéo") || query.includes("búa") || query.includes("bao")) {
+      let choice = "";
+      if (query.includes("kéo")) choice = "kéo";
+      else if (query.includes("búa")) choice = "búa";
+      else if (query.includes("bao")) choice = "bao";
+      if (choice) return api.sendMessage(rps(choice), tid);
+    }
+    if (query.includes("nhắc") || query.includes("remind")) {
+      const match = query.match(/(\d{1,2}:\d{2})/);
+      if (!match) return api.sendMessage("VD: zo nhắc tao lúc 15:30 đi chợ", tid);
+      const msg = query.replace(/nhắc.*lúc\s+\d{1,2}:\d{2}/i, "").trim();
+      const res = setRemind(uid, msg || "Nhắc nhở", match[1]);
+      api.sendMessage(res ? `✅ Đã đặt nhắc lúc ${res}` : "Sai định dạng thời gian", tid);
+      return;
+    }
+    if (query.includes("nhớ") || query.includes("dạy")) {
+      const parts = query.match(/khi tao nói "(.+?)".*?"(.+?)"/);
+      if (parts) {
+        addCustom(parts[1], parts[2]);
+        api.sendMessage(`✅ Đã nhớ: "${parts[1]}" → "${parts[2]}"`, tid);
+      } else {
+        api.sendMessage("VD: zo nhớ khi tao nói 'chiến' thì mày trả lời 'hú dô'", tid);
+      }
+      return;
+    }
+
+    const history = getMem(uid).slice(-10).map(m => ({ role: m.role, content: m.content }));
+    const reply = await deepseek(query, history);
+    remember(uid, "assistant", reply);
+    api.sendMessage(reply, tid);
+  },
+
+  run: async function ({ api, event, args }) {
+    const uid = event.senderID;
+    const tid = event.threadID;
+    if (args[0] === "ban" && CONFIG.OWNER_IDS.includes(uid)) {
+      const target = Object.keys(event.mentions)[0];
+      if (!target) return;
+      updateUser(target, { banned: true });
+      api.sendMessage(`✅ Đã khóa người dùng ${target}`, tid);
+    } else {
+      api.sendMessage("Chỉ cần nói 'zo' + câu hỏi.\nVD: zo thời tiết Hà Nội", tid);
+    }
+  }
 };

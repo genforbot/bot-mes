@@ -1,0 +1,176 @@
+[
+	{
+		"key": "sb",
+		"value": "mJrYafeoagtRxivAxPW3Mwb_",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.538Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "ar_debug",
+		"value": "1",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.562Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "wd",
+		"value": "1920x945",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.565Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "locale",
+		"value": "vi_VN",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.566Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "c_user",
+		"value": "61583456164412",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.567Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "xs",
+		"value": "50%3A2W6_g7_a9bEijA%3A2%3A1776241179%3A-1%3A-1%3A%3AAcx3s4tBQyWNXgqSn-HWHDy9CQyDBY4GG8uclgcGWw",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.568Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "fr",
+		"value": "1jRcIteevcIiZYkAj.AWeD9rWsqy4l0nvB5r3m67H1qz_xBV-wQvebjz1Ltq22Vej9YC0.Bp30qs..AAA.0.0.Bp31S2.AWfzHJhbq8dr-z0xR3_52DZ4_Mk",
+		"expires": "2026-07-14T09:04:54.000Z",
+		"maxAge": 7776000,
+		"domain": "facebook.com",
+		"path": "/",
+		"secure": true,
+		"httpOnly": true,
+		"extensions": [
+			"SameSite=None"
+		],
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.569Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "presence",
+		"value": "C%7B%22t3%22%3A%5B%5D%2C%22utc3%22%3A1776241399000%2C%22v%22%3A1%7D",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.569Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "sb",
+		"value": "mJrYafeoagtRxivAxPW3Mwb_",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.538Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "ar_debug",
+		"value": "1",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.562Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "wd",
+		"value": "1920x945",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.565Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "locale",
+		"value": "vi_VN",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.566Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "c_user",
+		"value": "61583456164412",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.567Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "xs",
+		"value": "50%3A2W6_g7_a9bEijA%3A2%3A1776241179%3A-1%3A-1%3A%3AAcx3s4tBQyWNXgqSn-HWHDy9CQyDBY4GG8uclgcGWw",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.568Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "fr",
+		"value": "1jRcIteevcIiZYkAj.AWeD9rWsqy4l0nvB5r3m67H1qz_xBV-wQvebjz1Ltq22Vej9YC0.Bp30qs..AAA.0.0.Bp31S2.AWfzHJhbq8dr-z0xR3_52DZ4_Mk",
+		"expires": "2026-07-14T09:04:54.000Z",
+		"maxAge": 7776000,
+		"domain": "facebook.com",
+		"path": "/",
+		"secure": true,
+		"httpOnly": true,
+		"extensions": [
+			"SameSite=None"
+		],
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.569Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "presence",
+		"value": "C%7B%22t3%22%3A%5B%5D%2C%22utc3%22%3A1776241399000%2C%22v%22%3A1%7D",
+		"domain": "facebook.com",
+		"path": "/",
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.569Z",
+		"lastAccessed": "2026-04-15T09:04:55.361Z"
+	},
+	{
+		"key": "fr",
+		"value": "1jRcIteevcIiZYkAj.AWeD9rWsqy4l0nvB5r3m67H1qz_xBV-wQvebjz1Ltq22Vej9YC0.Bp30qs..AAA.0.0.Bp31S2.AWfzHJhbq8dr-z0xR3_52DZ4_Mk",
+		"expires": "2026-07-14T09:04:54.000Z",
+		"maxAge": 7776000,
+		"domain": "messenger.com",
+		"path": "/",
+		"secure": true,
+		"httpOnly": true,
+		"extensions": [
+			"SameSite=None"
+		],
+		"hostOnly": false,
+		"creation": "2026-04-15T09:04:53.574Z",
+		"lastAccessed": "2026-04-15T09:04:55.362Z"
+	}
+]

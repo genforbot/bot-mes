@@ -1,0 +1,19 @@
+{
+  "61588287399958": {
+    "trust": 50,
+    "role": "user",
+    "level": 1,
+    "exp": 90,
+    "createdAt": "2026-04-09T17:11:59+07:00",
+    "lastActive": "2026-04-09T17:15:42+07:00",
+    "totalMessages": 8,
+    "banned": false,
+    "warnCount": 0
+  },
+  "100055708323017": {
+    "level": 1,
+    "exp": 30,
+    "banned": false,
+    "warn": 0
+  }
+}

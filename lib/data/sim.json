@@ -37,7 +37,7 @@
     "ID": 4,
     "ask": "trang web này là của ai",
     "ans": [
-      "dạ ! của a trung hi đẹp trai "
+      "dạ ! của a shade lunar đẹp trai "
     ]
   },
   {
@@ -65,14 +65,14 @@
     "ID": 8,
     "ask": "con nhà ai",
     "ans": [
-      "con của anh trung hi"
+      "con của anh shade lunar"
     ]
   },
   {
     "ID": 9,
     "ask": "ai là đại ca của m",
     "ans": [
-      "dạ là chị thảo dễ thương ạ"
+      "dạ là chị my dễ thương ạ"
     ]
   },
   {
@@ -153,7 +153,7 @@
     "ID": 20,
     "ask": "Mày tên gì",
     "ans": [
-      "Em là đệ a ạ"
+      "Em là đệ a shade lunar ạ"
     ]
   },
   {
@@ -239,28 +239,28 @@
   },
   {
     "ID": 32,
-    "ask": "Quỳnh là ai?",
+    "ask": "My là ai?",
     "ans": [
-      "Là con ba Hiếu đẹp trai☺"
+      "Là vợ ba hoàng đẹp trai☺"
     ]
   },
   {
     "ID": 33,
     "ask": "con tao cơ mà",
     "ans": [
-      "quỳnh khoai to chứ gì"
+      "shade lunar chứ gì"
     ]
   },
   {
     "ID": 34,
     "ask": ":D Gojo ai dz nhất",
     "ans": [
-      ":D Trung Hiếu"
+      ":D shade lunar"
     ]
   },
   {
     "ID": 35,
-    "ask": "Mày có biết Đỗ Vân ny tao ko",
+    "ask": "Mày có biết My ny tao ko",
     "ans": [
       "",
       "có"
@@ -3861,7 +3861,8 @@
     "ID": 547,
     "ask": "có người yêu chưa",
     "ans": [
-      "yêu em"
+      "yêu em",
+      "/bot mất k"
     ]
   },
   {
@@ -7116,7 +7117,8 @@
     "ID": 1012,
     "ask": "1+1",
     "ans": [
-      "2"
+      "2",
+      "Ok"
     ]
   },
   {
@@ -24387,7 +24389,8 @@
     "ID": 3479,
     "ask": "1+1 bằng mấy",
     "ans": [
-      "2"
+      "2",
+      "Bằng 11"
     ]
   },
   {
@@ -58435,6 +58438,13 @@
     "ask": "chịt",
     "ans": [
       "ớ ớ"
+    ]
+  },
+  {
+    "id": 8342,
+    "ask": "Con cak",
+    "ans": [
+      "M ngu à"
     ]
   }
 ]
